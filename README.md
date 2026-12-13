@@ -74,10 +74,13 @@ Proposition 4.1 (primitive representation by `x^2+y^2+3z^2` and `x^2+3y^2+3z^2`)
 local-global principle for a genus and on class number one. The references were checked on 2026-11-26 against
 bibliographic records and against the way other papers cite the same places: the four journal
 references; O'Meara 81:14, 92:2 and 102:5; Cassels p. 129 (representation by a genus, cited so
-by Wu and Sun, arXiv:1710.08763) and Cassels Chapter 12 (Minkowski reduction). Not checked
-against the book itself: that the bound `g11*g22*g33 <= 2D` for reduced ternary forms is stated
-in Cassels Chapter 12 (the bound is classical; `check/classnum.py` confirms the class numbers
-independently).
+by Wu and Sun, arXiv:1710.08763). Since 2026-12-13 the reduction step no longer uses the bound
+`g11*g22*g33 <= 2D`, which could not be checked against Cassels' book. It uses Minkowski
+reduction as proved in Schulze-Pillot's lecture notes (arXiv:2008.12847v2: Theorem 3.4,
+Lemma 3.3, Corollary 3.12, Theorem 3.9), which gives `g11*g22*g33 <= (64/27)D`; these four
+places were read. Watson's 1972 paper is cited as "see also": its bibliographic data were
+confirmed in Crossref, the paper itself was not read. `check/classnum.py` tests the class
+numbers independently.
 
 ## Not covered
 
