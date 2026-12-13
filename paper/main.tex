@@ -25,7 +25,7 @@
 
 \title[Two triangular numbers and a pentagonal number]{Every natural number is a sum of two triangular numbers and a pentagonal number}
 \author{Quan Sun}
-\date{\today}
+\date{December 12, 2026}
 \subjclass[2020]{Primary 11E25; Secondary 11D85, 11E20, 11P99}
 \keywords{Triangular numbers, pentagonal numbers, universal sums, ternary quadratic forms, Eisenstein integers}
 
@@ -39,15 +39,15 @@ More generally, let $P(x)$ be one of $x(3x-1)/2$, $x(3x+1)/2$, $x(3x+5)/2$ and l
 We show that every nonnegative integer has the form $P(x)+y(y+d)/2+z(z+1)/2$ with nonnegative integers $x,y,z$
 whenever $d\le 17$, $d\le 7$, $d\le 3$ respectively; by a result of Z.-W. Sun these bounds cannot be improved.
 We also show that every nonnegative integer is the sum of a triangular number,
-a pentagonal number $y(3y-1)/2$ and a second pentagonal number $z(3z+1)/2$ with nonnegative $y,z$;
-that here, and for $x(x+1)/2+y(y+1)/2+z(3z+1)/2$, one can take $z\ge 1$ if the integer is at least $2$;
-and that every positive integer is the sum of a pentagonal number and two triangular numbers with different indices.
+a pentagonal number $y(3y-1)/2$ and a second pentagonal number $z(3z+1)/2$ with nonnegative $y,z$.
+In this representation, and in the representation as $x(x+1)/2+y(y+1)/2+z(3z+1)/2$, one can take $z\ge 1$ if the integer is at least $2$.
+Finally, every positive integer is the sum of a pentagonal number and two triangular numbers with different indices.
 Altogether this settles twenty-four of the $407$ conjectural universal tuples over $\N$ listed by Z.-W. Sun in 2020.
 The proof starts from a primitive representation by $x^2+y^2+3z^2$ or $x^2+3y^2+3z^2$, which the classical
 theory of genera provides. The new part is elementary: multiplication by a cube root of unity in the ring of
 Eisenstein integers moves between representations, and a rotation of infinite order shows that along these moves
 the sign condition behind the word ``nonnegative'' is eventually met.
-This new part, and the deduction of all the results from the classical input, have been formalized in Lean~4.
+This new part, and the deduction of all twenty-four universality statements from the classical input, have been formalized in Lean~4.
 \end{abstract}
 
 \maketitle
@@ -72,13 +72,23 @@ under congruence conditions, and a large part of the theory is available for it.
 Universality over $\N$ adds sign conditions, which are not congruence conditions, and is much harder.
 In \cite{S15} Z.-W. Sun showed that if $p_i+p_j+p_k$ $(3\le i\le j\le k,\ k\ge 5)$ is universal over $\N$,
 then $(i,j,k)$ is one of $31$ explicit triples, and conjectured \cite[Conjecture~1.10]{S15}
-that all $31$ sums are universal over $\N$; a second list of $64$ sums $ap_i+bp_j+cp_k$ is the subject of
+that all $31$ sums are universal over $\N$ (for the triple $(3,3,5)$ this is already in the first version of that paper,
+posted in May 2009 \cite[Conjecture~1.1]{S09}); a second list of $64$ sums $ap_i+bp_j+cp_k$ is the subject of
 \cite[Conjecture~1.13]{S15}. In \cite{S20} he showed that a universal tuple over $\N$ of a certain general shape must be one of $473$ candidates, proved $56$
 of them universal over $\N$, and conjectured the same for the remaining $10+407$
 \cite[Conjectures~1.2 and~1.5]{S20}. According to \cite{S20}, at that time none of the $95$ sums of \cite{S15}
 had been proved universal over $\N$.
 In 2026 Cao, Guo, Qiu, Feng and Gao \cite{CGQFG} proved the tuple $(5,1,3,1,1,1)$ universal over $\N$.
-We are not aware of a proof of any of the statements below in the literature.
+
+Over $\Z$ more is known. The sums $p_3+p_3+p_5$ and $p_3+p_5+p_5$ are universal over $\Z$ by \cite[Theorem~1.14]{S15}
+(the number is that of the arXiv version; see already \cite[Theorem~1.3]{S09}), and over $\Z$ the two kinds of pentagonal numbers are not distinguished.
+So the statements of Theorems~\ref{thm:main} and~\ref{thm:mixed} below with $x,y,z\in\Z$ in place of $x,y,z\in\N$ are due to Z.-W. Sun;
+what is proved here is that the variables can be taken in $\N$.
+Among the later work on these conjectures, Bulkhali and Sun \cite{BS} prove many tuples universal over $\Z$ by identities for theta functions; their results do not concern $\N$.
+
+We are not aware of a proof over $\N$ of any of the statements below.
+A search of arXiv, of the works citing \cite{S15} or \cite{S20} that are indexed by OpenAlex, and of the OEIS, carried out in December 2026, found none;
+Google Scholar, MathSciNet and zbMATH were not searched.
 
 Our first result settles the triple $(3,3,5)$ of \cite[Conjecture~1.10]{S15}.
 
@@ -129,7 +139,7 @@ If $n\ge 1$, one can moreover take $y\ge 1$.
 Consequently the two tuples $(3,1,3,-1,1,1)$ and $(3,5,3,1,1,1)$ are universal over $\N$.
 \end{theorem}
 
-The first assertion of Theorem~\ref{thm:mixed} was conjectured by Z.-W. Sun in the OEIS entry A254574 \cite{OEIS}.
+The first assertion of Theorem~\ref{thm:mixed} was conjectured by Z.-W. Sun in 2015 in the OEIS entry A254574 \cite{OEIS}.
 
 In Theorem~\ref{thm:main} the pentagonal number can be taken positive, and in Theorem~\ref{thm:mixed} the same holds for $y(3y-1)/2$.
 For the second pentagonal numbers $z(3z+1)/2$ the corresponding statements need a further argument.
@@ -155,7 +165,19 @@ Consequently the tuple $(3,-1,2,4,2,2)$ is universal over $\N$: every $n\in\N$ c
 \end{theorem}
 
 Theorems~\ref{thm:family}, \ref{thm:mixed}, \ref{thm:shift} and~\ref{thm:distinct} and Corollary~\ref{cor:square} together settle
-$15+3+2+3+1=24$ of the $407$ tuples of \cite[Conjecture~1.5]{S20}.
+$15+2+3+1+3=24$ of the $407$ tuples of \cite[Conjecture~1.5]{S20}, namely
+\begin{center}
+\begin{tabular}{ll}
+$(3,-1,1,d,1,1)$ for $d=1,3,\dots,17$ & Theorem~\ref{thm:family}(i)\\
+$(3,1,1,d,1,1)$ for $d=1,3,5,7$ & Theorem~\ref{thm:family}(ii)\\
+$(3,5,1,d,1,1)$ for $d=1,3$ & Theorem~\ref{thm:family}(iii)\\
+$(3,1,3,-1,1,1)$, $(3,5,3,1,1,1)$ & Theorem~\ref{thm:mixed}\\
+$(3,7,1,1,1,1)$, $(3,7,2,2,2,0)$, $(3,7,3,-1,1,1)$ & Theorem~\ref{thm:shift}\\
+$(3,-1,2,4,2,2)$ & Theorem~\ref{thm:distinct}\\
+$(3,-1,2,2,2,0)$, $(3,1,2,2,2,0)$, $(3,5,2,2,2,0)$ & Corollary~\ref{cor:square}
+\end{tabular}
+\end{center}
+We took the list of the $407$ tuples from the appendix of the arXiv version of \cite{S20}.
 
 \subsection*{Method}
 The identities $24\,\Tr(x)+3=3(2x+1)^2$, $24\,p_5(z)+1=(6z-1)^2$ and $24\,\pb(z)+1=(6z+1)^2$
@@ -171,10 +193,10 @@ The binary form $3a^2+v^2$ is four times the norm of $(v+a\sqrt{-3})/2$ in the r
 of Eisenstein integers, and multiplication by a cube root of unity produces from an odd pair $(a,v)$ exactly one
 other odd pair $(a',v')$ with the same norm (Lemma~\ref{lem:partner}).
 This move is not new: it is used for parity conditions in \cite[Lemma~3.2 and Theorem~1.7(iii)]{S15},
-and it is one of the three moves of \cite[Lemmas~8 and~9]{CGQFG}.
+and it is one of the three moves of \cite[Section~4, Lemmas~8 and~9]{CGQFG}.
 The move either changes the residue of $v$ modulo $3$, or it is one explicit linear map $A$.
 The same holds in the plane of $(b,v)$, with a linear map $B$.
-What we add is the following observation.
+What we add is the following observation; a related argument in \cite[Lemma~6]{CGQFG} is compared with it at the end of this subsection.
 If the residue of $v$ never changed along the alternating sequence of moves, the representations
 $(BA)^j s_0$ $(j\ge 0)$ would all be integral and, being finite in number, periodic.
 But $BA$ is a rotation of infinite order whose axis is the line $v=a=b$, and a $2$-adic argument
@@ -189,13 +211,17 @@ For Theorem~\ref{thm:shift} one has to avoid the value $v=1$ in addition.
 Here the observation is that the periodicity argument still applies if a coordinate equal to $1$ is replaced by $-1$:
 with this sign the moves that do not lead to a representation of the required kind are again given by the same two linear maps
 (Lemma~\ref{lem:hat}).
-In Theorem~\ref{thm:distinct} the representations with $a=b$ have to be avoided. Here the periodicity argument is not sufficient.
-We show that a sequence of moves between two such representations has at most five steps,
-unless it is excluded by a $2$-adic argument (Lemma~\ref{lem:val}); what remains is a short list of linear equations in two unknowns.
+In Theorem~\ref{thm:distinct} the representations with $a=b$ have to be avoided, and the periodicity argument alone is not sufficient.
+Suppose that every representation with $v\equiv 5\pmod 6$ or $v=1$ has $a=b$.
+A primitive representation $(v,a,a)$ with $v\equiv 5\pmod 6$ is then of one of three types, according to the move that applies to it.
+For two of the types we follow the sequence of moves for at most five steps and arrive at a short list of linear equations in $v$ and $a$, none of which has an admissible solution.
+For the third type the maps $A$ and $B$ send the vector $(-v,a,a)$ to representations,
+and the periodicity argument applies to the set of these vectors together with the primitive representations with $v\equiv 1\pmod 6$.
 
-Excluding a periodic orbit of a rational isometry by showing that the relevant eigenvalues are not roots of unity
-is also done in \cite[Lemma~6]{CGQFG}, there in order to pass from one class of a genus to the other.
-In \cite{CGQFG} two independent sign conditions have to be met, and the argument ends with a computer-verified finite cover of a cone.
+Excluding a periodic orbit of a rational isometry by showing that its eigenvalues are not roots of unity
+is also done in \cite[Lemma~6]{CGQFG}, there in order to transfer a representation from the other class of the genus to the class of the form $15u^2+5v^2+3w^2$.
+In \cite{CGQFG} two independent residue conditions have to be met, and the argument ends with a finite cover of a cone that is verified by exact rational certificates;
+like the present paper, \cite{CGQFG} takes a local--global statement on primitive representations from the classical theory.
 In the cases treated here only one binary condition is in play, and the periodicity argument settles it directly.
 
 \subsection*{Organisation}
@@ -487,8 +513,12 @@ that is, $u_0=\hat v_0=\hat w_0$. Then $\hat v_0,\hat w_0>0$, so $s_0$ is diagon
 \end{proof}
 
 \begin{remark}\label{rem:exceptions}
-The exceptions are genuine: $\cS(31)=\{(1,1,3),(1,3,1),(5,1,1)\}$ and $\cT(29)=\{(1,1,5),(1,5,1),(3,1,1)\}$.
-In the proofs of Theorems~\ref{thm:C} and~\ref{thm:D} the vector $\hat s$ differs from $s$ by the sign of the entries equal to $1$.
+The values $N=7$ in Theorem~\ref{thm:C} and $N=5$ in Theorem~\ref{thm:D} are excluded only for convenience:
+$\cS(7)=\{(1,1,1)\}$ and $\cT(5)=\{(1,1,1)\}$ contain no triple that is not diagonal.
+The exceptions $N=31$ and $N=29$ are genuine: $\cS(31)=\{(1,1,3),(1,3,1),(5,1,1)\}$ and $\cT(29)=\{(1,1,5),(1,5,1),(3,1,1)\}$.
+In the proof of Theorem~\ref{thm:C} the vector $\hat s$ is obtained from $s=(v,a,b)$ by replacing $v$ by $-1$ if $v=1$;
+in the proof of Theorem~\ref{thm:D} it is obtained from $s=(u,v,w)$ by doing this for each of $v$ and $w$.
+The other entries are not changed, also when they are equal to $1$.
 With this sign the moves that do not produce a high entry are given by the linear maps $A$ and $B$ alone, and this is what makes the periodicity argument applicable.
 \end{remark}
 
@@ -497,6 +527,7 @@ With this sign the moves that do not produce a high entry are given by the linea
 An integer solution of a ternary equation is called \emph{primitive} if its three entries have no common prime factor.
 
 \begin{proposition}\label{prop:classical}
+\leavevmode
 \begin{enumerate}
 \item[(a)] For every positive integer $N\equiv 7\pmod{24}$ the equation $v^2+3a^2+3b^2=N$ has a primitive solution $(v,a,b)\in\Z^3$.
 \item[(b)] For every positive integer $N\equiv 5\pmod{24}$ the equation $3u^2+v^2+w^2=N$ has a primitive solution $(u,v,w)\in\Z^3$.
@@ -521,19 +552,32 @@ and $x$ is a primitive vector of $L'_p$ for every $p$, hence a primitive vector 
 
 \emph{Fact 2.} The genus of $L$ consists of a single class.
 This is classical; see the tables \cite{BI}, or \cite{LK}, where all single-class genera of positive ternary lattices are determined
-(see also \cite{JKS,JP}). For the reader's convenience we indicate a direct verification.
-By the reduction theory of positive ternary forms \cite[Chapter~12]{Cassels},
-every positive definite ternary lattice with integral Gram matrix of determinant $D$ has a basis whose Gram matrix $(g_{ij})$ satisfies
+(see also \cite{Watson,JKS,JP}). For the reader's convenience we indicate a direct verification.
+We use the reduction theory of Minkowski, for which we refer to \cite[Section~3.1]{SP} (see also \cite[Chapter~12]{Cassels}).
+Every positive definite ternary lattice has a Minkowski reduced basis \cite[Theorem~3.4]{SP}. Let $q$ be its quadratic form,
+let $(g_{ij})$ be the Gram matrix of such a basis, assumed to be integral, and let $D$ be its determinant.
+Then $g_{ii}\le q(x)$ for $i=1,2,3$ and all $x\in\Z^3$ with $\gcd(x_i,\dots,x_3)=1$, where $x$ is the coordinate vector in the reduced basis \cite[Lemma~3.3(a)]{SP}.
+In particular \cite[Lemma~3.3(b)]{SP}
 \[
-0<g_{11}\le g_{22}\le g_{33},\qquad 2|g_{12}|\le g_{11},\quad 2|g_{13}|\le g_{11},\quad 2|g_{23}|\le g_{22},\qquad g_{11}g_{22}g_{33}\le 2D.
+0<g_{11}\le g_{22}\le g_{33},\qquad 2|g_{12}|\le g_{11},\quad 2|g_{13}|\le g_{11},\quad 2|g_{23}|\le g_{22},
+\]
+and, taking $x=(\varepsilon,\delta,1)$,
+\begin{equation}\label{eq:mink}
+g_{11}+g_{22}+2(\varepsilon\delta g_{12}+\varepsilon g_{13}+\delta g_{23})\ge 0\qquad\text{for all } \varepsilon,\delta\in\{1,-1\}.
+\end{equation}
+Moreover $g_{11},g_{22},g_{33}$ are the successive minima of the lattice \cite[Corollary~3.12]{SP}, and the product of the successive minima of a ternary lattice is at most $(4/3)^3D$
+(\cite[Theorem~3.9]{SP}, with the value $\gamma_3=4/3$ obtained in its proof). Hence
+\[
+g_{11}g_{22}g_{33}\le \tfrac{64}{27}D .
 \]
 If $g_{11}=1$, then $g_{12}=g_{13}=0$ and the lattice is $\langle 1\rangle\perp K$ with $K$ a binary lattice of determinant $D$ whose Gram matrix satisfies
 $2|g_{23}|\le g_{22}\le g_{33}$; for $D=3$ this gives $y^2+3z^2$ and $2y^2+2yz+2z^2$, and for $D=9$ it gives $y^2+9z^2$, $2y^2+2yz+5z^2$ and $3y^2+3z^2$.
-If $g_{11}\ge 2$, then $g_{11}g_{22}g_{33}\ge 8$, which excludes $D=3$; for $D=9$ the diagonal is $(2,2,2)$, $(2,2,3)$, $(2,2,4)$ or $(2,3,3)$ with $|g_{ij}|\le 1$ for $i\ne j$, and
+If $g_{11}\ge 2$, then $g_{11}g_{22}g_{33}\ge 8>\tfrac{64}{27}\cdot 3$, which excludes $D=3$; for $D=9$ we have $g_{11}g_{22}g_{33}\le 21$, so the diagonal is $(2,2,2)$, $(2,2,3)$, $(2,2,4)$, $(2,2,5)$ or $(2,3,3)$ with $|g_{ij}|\le 1$ for $i\ne j$, and
 \[
 \det(g_{ij})=g_{11}g_{22}g_{33}+2g_{12}g_{13}g_{23}-g_{11}g_{23}^2-g_{22}g_{13}^2-g_{33}g_{12}^2=9
 \]
-holds only for the diagonal $(2,2,3)$ with $g_{12}=\pm1$, $g_{13}=g_{23}=0$, that is, for $2x^2+2xy+2y^2+3z^2$.
+holds only for the diagonal $(2,2,3)$ with $g_{12}=\pm1$, $g_{13}=g_{23}=0$, and for the diagonal $(2,2,5)$ with $g_{12}g_{13}g_{23}=-1$.
+The latter contradicts \eqref{eq:mink} for $\varepsilon=-g_{13}$, $\delta=-g_{23}$, where the left-hand side is $4-6<0$. What remains is the form $2x^2+2xy+2y^2+3z^2$.
 So there are two classes of determinant $3$, namely $x^2+y^2+3z^2$ and $x^2+2y^2+2yz+2z^2$, and four classes of determinant $9$, namely
 $x^2+y^2+9z^2$, $x^2+3y^2+3z^2$, $x^2+2y^2+2yz+5z^2$ and $2x^2+2xy+2y^2+3z^2$.
 Over $\Z_3$ these six forms are equivalent to
@@ -561,6 +605,7 @@ and by Fact~2 there is an isometry $L'\to L$; it maps $x$ to a primitive vector 
 \end{proof}
 
 \begin{lemma}\label{lem:seed}
+\leavevmode
 \begin{enumerate}
 \item[(a)] If $N\equiv 7\pmod{24}$ and $N>7$, then $\cS(N)$ contains a triple that is not diagonal.
 \item[(b)] If $N\equiv 5\pmod{24}$ and $N>5$, then $\cT(N)$ contains a triple that is not diagonal.
@@ -600,10 +645,11 @@ If $u_1=v_1=w=k$, then $3u+v=2k$ and $|u-v|=2k$ force $u=0$, $v=2k$, so $(u,v,w)
 
 \begin{remark}
 The passage from an even solution to an odd one in Case~2 is the move of \cite[Lemma~3.2]{S15}.
-Lemma~\ref{lem:seed} is the only place where primitivity is used, and it is needed only for $N=7k^2$ in (a) and $N=5k^2$ in (b):
+In Sections~\ref{sec:descent} to~\ref{sec:proofs}, Lemma~\ref{lem:seed} is the only place where primitivity is used, and it is needed only for $N=7k^2$ in (a) and $N=5k^2$ in (b):
 for such $N$ the solutions $k\cdot(\pm1,\pm1,\pm1)$, $k\cdot(\pm2,\pm1,0)$, $k\cdot(\pm 2,0,\pm 1)$
 (respectively $k\cdot(\pm1,\pm1,\pm1)$, $k\cdot(0,\pm2,\pm1)$, $k\cdot(0,\pm 1,\pm 2)$) lead to the diagonal triple $(k,k,k)$, which the maps $\alpha$ and $\beta$ fix.
 For all other $N$ the proof of Lemma~\ref{lem:seed} works with any integer solution, primitive or not.
+Section~\ref{sec:distinct} is different: there primitivity is used throughout, and it cannot be omitted (Remark~\ref{rem:primitive}).
 \end{remark}
 
 \section{Proofs of the theorems}\label{sec:proofs}
@@ -691,7 +737,7 @@ $\{\Tr(y)+\Tr(z):y,z\in\N\}=\{y(y+1)+z^2:y,z\in\N\}$.
 \end{lemma}
 
 \begin{proof}
-This is well known, see \cite[(1.5)]{S15}: if $y\ge z$ then
+This is well known, see \cite[Lemma~1]{S07} and \cite[(1.5)]{S15}: if $y\ge z$ then
 $\Tr(y)+\Tr(z)=r(r+1)+s^2$ with $\{2r+1,2s\}=\{y+z+1,y-z\}$, and conversely
 $r(r+1)+s^2=\Tr(r+s)+\Tr(|r-s|-[r<s])$, where $[r<s]$ is $1$ if $r<s$ and $0$ otherwise.
 \end{proof}
@@ -733,7 +779,7 @@ Applying (ii) to $n=m+2$ we get $m=\psi_{3,7}(z-1)+p_5(y)+\Tr(x)$, so $(3,7,3,-1
 \section{Two triangular numbers with different indices}\label{sec:distinct}
 
 In this section we prove Theorem~\ref{thm:distinct}. We use the notation of Section~\ref{sec:descent}:
-the maps $\alpha$, $\beta$, $A$, $B$ and $\pi$ from the proof of Theorem~\ref{thm:A}, and the words \emph{high} and \emph{low} introduced before Lemma~\ref{lem:hat};
+the maps $\alpha$, $\beta$, $A$, $B$, $R=BA$ and $\pi$ from the proof of Theorem~\ref{thm:A}, and the words \emph{high} and \emph{low} introduced before Lemma~\ref{lem:hat};
 a triple is called high or low if its first entry is.
 Let $\sigma(v,a,b)=(v,b,a)$; then $\sigma\alpha=\beta\sigma$ and $\sigma A\sigma=B$.
 A triple $(v,a,b)\in\cS(N)$ is called \emph{primitive} if $\gcd(v,a,b)=1$, \emph{symmetric} if $a=b$, and \emph{good} if $v$ is low and $a\ne b$.
@@ -742,7 +788,7 @@ A triple $(v,a,b)\in\cS(N)$ is called \emph{primitive} if $\gcd(v,a,b)=1$, \emph
 Let $N$ be a positive integer different from $7$. If $\cS(N)$ contains a primitive triple, then $\cS(N)$ contains a good triple.
 \end{theorem}
 
-The proof needs two lemmas.
+The proof needs a lemma.
 
 \begin{lemma}\label{lem:gcd}
 The maps $\alpha$ and $\beta$ send primitive triples to primitive triples.
@@ -758,84 +804,66 @@ In Case~1 it is $(v,a,b)$ itself. In Case~2 it is $(v_1,a,b_1)$ with $b_1=|b-v|/
 so an odd common divisor of $v_1,a,b_1$ divides $v,a,b$ and is $1$.
 \end{proof}
 
-\begin{lemma}\label{lem:val}
-Let $x_0\in\Q^3$ with $\pi(x_0)=(y,y)$, $y\ne 0$, and let $x_{j+1}=Ax_j$ for even $j$ and $x_{j+1}=Bx_j$ for odd $j$.
-Then for every $j\ge 1$ the two entries of $\pi(x_j)$ are nonzero and have different $2$-adic valuations. In particular $x_j$ is not symmetric.
-\end{lemma}
-
-\begin{proof}
-For $Y=(Y_1,Y_2)=\pi(x)$ one computes $\pi(Ax)=(-Y_1,\ Y_2-\tfrac32Y_1)$ and $\pi(Bx)=(Y_1-\tfrac32Y_2,\ -Y_2)$.
-Let $e$ be the $2$-adic valuation of $y$. We claim that the valuations of the entries of $\pi(x_j)$ are $(e-j+1,\ e-j)$ for odd $j$ and $(e-j,\ e-j+1)$ for even $j\ge 2$.
-For $j=1$ we have $\pi(x_1)=(-y,-y/2)$. If $j$ is odd and the claim holds for $j$, then $\tfrac32Y_2$ has valuation $e-j-1<e-j+1$,
-so $\pi(x_{j+1})=\pi(Bx_j)$ has valuations $(e-j-1,\ e-j)$. If $j\ge 2$ is even and the claim holds for $j$, then $\tfrac32Y_1$ has valuation $e-j-1<e-j+1$,
-so $\pi(x_{j+1})=\pi(Ax_j)$ has valuations $(e-j,\ e-j-1)$.
-\end{proof}
-
 \begin{proof}[Proof of Theorem~\ref{thm:E}]
-Let $t\in\cS(N)$ be primitive, and let $O\subseteq\cS(N)$ be the set of all triples obtained from $t$ by applying $\alpha$ and $\beta$ repeatedly.
-By Lemma~\ref{lem:gcd} all triples in $O$ are primitive; as $N\ne 7$, none of them is diagonal. By Lemma~\ref{lem:partner}(c), $\alpha$ and $\beta$ are involutions of the finite set $O$.
-Suppose that $O$ contains no good triple. Then every triple in $O$ is symmetric or has a high first entry.
+Suppose that $\cS(N)$ contains no good triple, that is,
+\begin{equation}\label{eq:nogood}
+\text{every low triple in $\cS(N)$ is symmetric.}
+\end{equation}
+Let $\cS'$ be the set of all primitive triples in $\cS(N)$. By assumption $\cS'$ is not empty, and by Lemma~\ref{lem:gcd} the maps $\alpha$ and $\beta$ send $\cS'$ to itself.
+No triple in $\cS'$ is diagonal, because a primitive diagonal triple is $(1,1,1)$ and $N\ne 7$.
+We derive a contradiction in four steps.
 
-\emph{Step 1: symmetric triples.} Let $s=(v,a,a)\in O$ with $v\equiv 2\pmod 3$. Then $v\ne a$.
-The pair $(a,v)$ is not in case~I, because otherwise $\alpha(s)=\bigl((3a-v)/2,(a+v)/2,a\bigr)$ would be good.
-We say that $s$ is of \emph{type} II if $(a,v)$ is in case~II, of type $\mathrm{III}^+$ if it is in case~III and $a>v$, and of type $\mathrm{III}^-$ if it is in case~III and $a<v$. Accordingly
+\emph{Step 1: symmetric triples.} Let $s=(v,a,a)\in\cS'$ with $v\equiv 2\pmod 3$. Then $v\ne a$, since $s$ is not diagonal.
+We say that $s$ is of \emph{type} I or II if the pair $(a,v)$ is in case~I or~II of Definition~\ref{def:partner},
+of type $\mathrm{III}^+$ if it is in case~III and $a>v$, and of type $\mathrm{III}^-$ if it is in case~III and $a<v$. For the four types $\alpha(s)$ is, in this order,
 \[
-\alpha(s)=\Bigl(\frac{v-3a}{2},\frac{a+v}{2},a\Bigr),\qquad \Bigl(\frac{3a+v}{2},\frac{a-v}{2},a\Bigr),\qquad \Bigl(\frac{3a+v}{2},\frac{v-a}{2},a\Bigr).
+\Bigl(\frac{3a-v}{2},\frac{a+v}{2},a\Bigr),\quad \Bigl(\frac{v-3a}{2},\frac{a+v}{2},a\Bigr),\quad \Bigl(\frac{3a+v}{2},\frac{a-v}{2},a\Bigr),\quad \Bigl(\frac{3a+v}{2},\frac{v-a}{2},a\Bigr).
 \]
-The first entry of $\alpha(s)$ is $\equiv 1\pmod 3$, and $\alpha(s)$ is not symmetric, since $v\ne a$, $v>0$ and $3\nmid v$; so $\alpha(s)$ is high, and so is $\beta(s)=\sigma\alpha(s)$.
-Put $s^-=(-v,a,a)$. If $s$ is of type $\mathrm{III}^+$, then
+Type~I does not occur: by Lemma~\ref{lem:partner}(b) the first entry of $\alpha(s)$ would be $\equiv 2\pmod 3$, so $\alpha(s)$ would be low and, by \eqref{eq:nogood}, symmetric;
+this means $(a+v)/2=a$, that is, $v=a$.
+For the other three types the first entry of $\alpha(s)$ is $\equiv 1\pmod 3$ by Lemma~\ref{lem:partner}(b).
+Put $s^-=(-v,a,a)$. If $s$ is of type $\mathrm{III}^+$, then the formulas for $A$ and $B$ give
 \begin{equation}\label{eq:minus}
-\alpha(s)=As^-\qquad\text{and}\qquad \beta(s)=Bs^- .
+\alpha(s)=As^-\qquad\text{and}\qquad \beta(s)=\sigma\alpha(s)=Bs^- .
 \end{equation}
 
-\emph{Step 2: a run.} By the proof of Theorem~\ref{thm:A}, applied to $t$, the set $O$ contains a triple whose first entry is $\equiv 2\pmod 3$; it is low, hence symmetric.
-Call it $s_0$ and define $s_{i+1}=\alpha(s_i)$ for even $i$ and $s_{i+1}=\beta(s_i)$ for odd $i$. The map sending $(s,0)$ to $(\alpha(s),1)$ and $(s,1)$ to $(\beta(s),0)$ is a bijection of the finite set $O\times\{0,1\}$,
-and $(s_i,\,i\bmod 2)$ is the orbit of $(s_0,0)$ under it. Hence $s_{2m}=s_0$ for some $m\ge 1$; in particular $s_i$ is symmetric for some $i\ge 1$. By Step~1, $s_1$ is not symmetric. Let $k\ge 1$ be such that $s_1,\dots,s_k$ are not symmetric and $s':=s_{k+1}$ is symmetric.
-Then $s_1,\dots,s_k$ are high. For $1\le i<k$ the step from $s_i$ to $s_{i+1}$ preserves the residue of the first entry, so it is in case~I by Lemma~\ref{lem:partner}(b):
-$s_{i+1}=Bs_i$ for odd $i$ and $s_{i+1}=As_i$ for even $i$. Let $X=B$ if $k$ is odd and $X=A$ if $k$ is even.
-If the first entry of $s'$ is $\equiv 1\pmod 3$, the last step is in case~I as well and $s'=Xs_k$.
-Otherwise $s'$ is one of the triples of Step~1, and $s_k$ is $\alpha(s')$ or $\beta(s')$.
-
-\emph{Step 3: one of $s_0$, $s'$ is a triple as in Step~1 of type \textup{II} or $\mathrm{III}^-$.}
-Suppose not. Then $s_0$ is of type $\mathrm{III}^+$, and either $s'=Xs_k$, or $s'$ is of type $\mathrm{III}^+$ and $s_k=Xs'^-$ by \eqref{eq:minus}, that is, $Xs_k=s'^-$.
-In both cases $Xs_k$ is symmetric. Put $x_0=s_0^-$, $x_i=s_i$ for $1\le i\le k$ and $x_{k+1}=Xs_k$. By \eqref{eq:minus}, $x_1=Ax_0$, so $x_{j+1}=Ax_j$ for even $j$ and $x_{j+1}=Bx_j$ for odd $j$,
-and $\pi(x_0)=(a+v,a+v)\ne 0$ if $s_0=(v,a,a)$. This contradicts Lemma~\ref{lem:val}.
-
-\emph{Step 4: reduction to a triple of type \textup{II} or $\mathrm{III}^-$.}
-If $s_0$ is not of type II or $\mathrm{III}^-$, we replace the sequence $s_0,s_1,\dots,s_k,s'$ by the reversed sequence $s',s_k,\dots,s_1,s_0$,
-and, if $s_k=\beta(s')$, we apply $\sigma$ to all its members. By Step~3 we obtain in all cases the following situation:
-there are a symmetric triple $s=(v,a,a)\in O$ with $v\equiv 2\pmod 3$ of type II or $\mathrm{III}^-$, an integer $k\ge 1$, and vectors $x_1,\dots,x_k$ with positive entries such that
-$x_1=\alpha(s)$, $x_{i+1}=Bx_i$ for odd $i<k$ and $x_{i+1}=Ax_i$ for even $i<k$, and such that the following holds.
-Write $x_k=(v_k,a_k,b_k)$ and put $(p,q)=(b_k,a_k)$ for odd $k$, $(p,q)=(a_k,b_k)$ for even $k$. Then
+\emph{Step 2: the types \textup{II} and $\mathrm{III}^-$ do not occur.}
+Let $s=(v,a,a)\in\cS'$ with $v\equiv 2\pmod 3$ be of type II or $\mathrm{III}^-$; thus $v>3a$ for type II and $v>a$ for type $\mathrm{III}^-$.
+Define $x_1=\alpha(s)$, and $x_{i+1}=\beta(x_i)$ for odd $i$, $x_{i+1}=\alpha(x_i)$ for even $i$. These triples lie in $\cS'$.
+Write $x_i=(v_i,a_i,b_i)$, and put $(p_i,q_i)=(b_i,a_i)$ for odd $i$ and $(p_i,q_i)=(a_i,b_i)$ for even $i$;
+thus $x_{i+1}$ is obtained from $x_i$ by replacing the pair $(p_i,v_i)$ by its partner, while the entry $q_i$ is kept.
+By Step~1, $v_1\equiv 1\pmod 3$. Let $i\ge 1$ and suppose $v_i\equiv 1\pmod 3$. There are two possibilities.
+\begin{itemize}
+\item[(1)] The pair $(p_i,v_i)$ is in case~I. Then $x_{i+1}=Bx_i$ for odd $i$ and $x_{i+1}=Ax_i$ for even $i$, and $v_{i+1}\equiv 1\pmod 3$ by Lemma~\ref{lem:partner}(b).
+\item[(2)] The pair $(p_i,v_i)$ is in case~II or~III. Then $v_{i+1}\equiv 2\pmod 3$, so $x_{i+1}$ is low and, by \eqref{eq:nogood}, symmetric.
+The first entry of the partner of $(p_i,v_i)$ is $(p_i+v_i)/2$ in case~II and $|p_i-v_i|/2$ in case~III, and it is equal to $q_i$. Hence
 \begin{equation}\label{eq:end}
-\frac{p+v_k}{2}=q\qquad\text{or}\qquad \frac{p-v_k}{2}=q\qquad\text{or}\qquad \frac{v_k-p}{2}=q .
+\frac{p_i+v_i}{2}=q_i\qquad\text{or}\qquad \frac{p_i-v_i}{2}=q_i\qquad\text{or}\qquad \frac{v_i-p_i}{2}=q_i .
 \end{equation}
-To see this in the reversed case, put $t_i=s_{k+1-i}$. As $A^2=B^2=\mathrm{id}$, we have $t_{i+1}=Bt_i$ if $k-i$ is odd and $t_{i+1}=At_i$ if $k-i$ is even $(1\le i<k)$.
-For even $k$ this is the required rule, $t_1=s_k=\alpha(s')$, and $s_0=\alpha(t_k)$. For odd $k$ the roles of $A$ and $B$ are exchanged and $t_1=\beta(s')$;
-since $\sigma A\sigma=B$ and $\sigma\beta=\alpha\sigma$, the vectors $x_i=\sigma t_i$ satisfy the required rule, $x_1=\alpha(s')$, and $s_0=\sigma(s_0)=\beta(x_k)$.
-In all cases the member following $x_k$ is symmetric, and it is obtained from $x_k$ by replacing the pair $(p,v_k)$ by its partner, whose first entry is $(p+v_k)/2$ or $|p-v_k|/2$. This gives \eqref{eq:end}.
-
-\emph{Step 5: the triple $s$ does not exist.} Extend the sequence $x_1,\dots,x_k$ by the same rule to vectors $x_1=\alpha(s)$, $x_2=Bx_1$, $x_3=Ax_2$, $x_4=Bx_3$, $x_5=Ax_4$ in $\Q^3$. By the formulas of Step~1 a direct computation gives, for $s$ of type II,
-\[
-x_1=\Bigl(\frac{v-3a}{2},\frac{v+a}{2},a\Bigr),\quad
-x_2=\Bigl(\frac{9a-v}{4},\frac{v+a}{2},\frac{v-a}{4}\Bigr),\quad
-x_3=\Bigl(\frac{7v-3a}{8},\frac{v+11a}{8},\frac{v-a}{4}\Bigr),
-\]
-and the first entry of $x_4$ is $-(v+3a)/16<0$. For $s$ of type $\mathrm{III}^-$ it gives
+\end{itemize}
+As long as possibility~(1) holds, the triples are computed from $x_1$ by applying $B$ and $A$ alternately.
+By the formulas of Step~1 a direct computation gives, for $s$ of type II,
+\begin{gather*}
+x_1=\Bigl(\frac{v-3a}{2},\frac{v+a}{2},a\Bigr),\qquad
+Bx_1=\Bigl(\frac{9a-v}{4},\frac{v+a}{2},\frac{v-a}{4}\Bigr),\\
+ABx_1=\Bigl(\frac{7v-3a}{8},\frac{v+11a}{8},\frac{v-a}{4}\Bigr),
+\end{gather*}
+and the first entry of $BABx_1$ is $-(v+3a)/16<0$. For $s$ of type $\mathrm{III}^-$ it gives
 \begin{gather*}
 x_1=\Bigl(\frac{v+3a}{2},\frac{v-a}{2},a\Bigr),\qquad
-x_2=\Bigl(\frac{3a-v}{4},\frac{v-a}{2},\frac{v+5a}{4}\Bigr),\\
-x_3=\Bigl(\frac{7v-9a}{8},\frac{v+a}{8},\frac{v+5a}{4}\Bigr),\qquad
-x_4=\Bigl(\frac{39a-v}{16},\frac{v+a}{8},\frac{9v+a}{16}\Bigr),
+Bx_1=\Bigl(\frac{3a-v}{4},\frac{v-a}{2},\frac{v+5a}{4}\Bigr),\\
+ABx_1=\Bigl(\frac{7v-9a}{8},\frac{v+a}{8},\frac{v+5a}{4}\Bigr),\qquad
+BABx_1=\Bigl(\frac{39a-v}{16},\frac{v+a}{8},\frac{9v+a}{16}\Bigr),
 \end{gather*}
-and the first entry of $x_5$ is $(7v-33a)/32$, which is negative when the first entry of $x_2$ is positive.
-As $x_1,\dots,x_k$ have positive entries, we get $k\le 3$ for type II, with $v<9a$ if $k\ge 2$; and $k\le 4$ for type $\mathrm{III}^-$, with $v<3a$ if $k\ge 2$.
-Recall that $v>3a$ for type II and $v>a$ for type $\mathrm{III}^-$.
+and the first entry of $ABABx_1$ is $(7v-33a)/32$, which is negative when the first entry of $Bx_1$ is positive.
+The entries of the triples $x_i$ are positive. Therefore possibility~(1) cannot hold for all $i\le 3$ if $s$ is of type II, and not for all $i\le 4$ if $s$ is of type $\mathrm{III}^-$.
+Let $k$ be the smallest index $i$ for which possibility~(2) holds. Then $x_k$ is the $k$-th of the vectors $x_1$, $Bx_1$, $ABx_1$, $BABx_1$, the equations \eqref{eq:end} hold for $i=k$,
+and we have $k\le 3$ for type II, with $v<9a$ if $k\ge 2$, and $k\le 4$ for type $\mathrm{III}^-$, with $v<3a$ if $k\ge 2$.
 
 \begin{table}[ht]
 \small\setlength{\tabcolsep}{5pt}
 \begin{tabular}{cccccc}
-type & $k$ & $(v_k,p,q)$ & $\tfrac{p+v_k}{2}=q$ & $\tfrac{p-v_k}{2}=q$ & $\tfrac{v_k-p}{2}=q$ \\[2pt] \hline
+type & $k$ & $(v_k,p_k,q_k)$ & $\tfrac{p_k+v_k}{2}=q_k$ & $\tfrac{p_k-v_k}{2}=q_k$ & $\tfrac{v_k-p_k}{2}=q_k$ \\[2pt] \hline
 II & $1$ & $\bigl(\tfrac{v-3a}{2},\,a,\,\tfrac{v+a}{2}\bigr)$ & $v=-3a$ & $v=a$ & $v=-7a$ \rule{0pt}{14pt}\\[3pt]
 II & $2$ & $\bigl(\tfrac{9a-v}{4},\,\tfrac{v+a}{2},\,\tfrac{v-a}{4}\bigr)$ & $v=13a$ & $\mathbf{v=5a}$ & $5v=9a$ \\[3pt]
 II & $3$ & $\bigl(\tfrac{7v-3a}{8},\,\tfrac{v-a}{4},\,\tfrac{v+11a}{8}\bigr)$ & $\mathbf{7v=27a}$ & $v=-3a$ & $\mathbf{3v=23a}$ \\[3pt]
@@ -845,20 +873,40 @@ $\mathrm{III}^-$ & $3$ & $\bigl(\tfrac{7v-9a}{8},\,\tfrac{v+5a}{4},\,\tfrac{v+a}
 $\mathrm{III}^-$ & $4$ & $\bigl(\tfrac{39a-v}{16},\,\tfrac{v+a}{8},\,\tfrac{9v+a}{16}\bigr)$ & $\mathbf{17v=39a}$ & $5v=-13a$ & $\mathbf{3v=5a}$
 \end{tabular}
 \vspace{4pt}
-\caption{The solutions of the equations \eqref{eq:end}. Those compatible with $v,a>0$ and with the inequalities for the type and for $k$ are in bold.}\label{tab:eq}
+\caption{The solutions of the equations \eqref{eq:end} for $i=k$. Those compatible with $v,a>0$ and with the inequalities for the type and for $k$ are in bold.}\label{tab:eq}
 \end{table}
 For each of these seven pairs (type, $k$) the three equations in \eqref{eq:end} are linear in $v$ and $a$. Their solutions are listed in Table~\ref{tab:eq}.
 Only eight of the solutions are compatible with $v,a>0$, with $v>3a$ (type II) or $v>a$ (type $\mathrm{III}^-$), and with $v<9a$ (type II, $k\ge 2$) or $v<3a$ (type $\mathrm{III}^-$, $k\ge 2$), namely
 \[
 v=5a,\quad 7v=27a,\quad 3v=23a,\quad v=7a,\quad v=3a,\quad 7v=17a,\quad 17v=39a,\quad 3v=5a .
 \]
-As $\gcd(v,a)=1$ and $v\equiv 2\pmod 3$, the equations $7v=27a$, $v=3a$, $17v=39a$ (which give $3\mid v$) and $v=7a$ (which gives $s=(7,1,1)$) are impossible,
-and $s$ is one of the triples $(5,1,1)$, $(23,3,3)$, $(17,7,7)$, $(5,3,3)$. But
+Recall that $\gcd(v,a)=1$ and $v\equiv 2\pmod 3$. The equations $7v=27a$, $v=3a$ and $17v=39a$ give $3\mid v$ and are impossible;
+the equation $v=7a$ gives $(v,a)=(7,1)$, which is impossible because $7\not\equiv 2\pmod 3$.
+So $s$ is one of the triples $(5,1,1)$, $(23,3,3)$, $(17,7,7)$, $(5,3,3)$, and $N$ is $31$, $583$, $583$, $79$ respectively. But
 \begin{align*}
 &\alpha(5,1,1)=(1,3,1), &&\beta\alpha(23,3,3)=\beta(7,13,3)=(1,13,5),\\
 &\beta\alpha(17,7,7)=\beta(19,5,7)=(1,5,13), &&\beta\alpha(5,3,3)=\beta(7,1,3)=(1,1,5)
 \end{align*}
-are good triples in $O$. This contradiction proves the theorem.
+are good triples in $\cS(N)$, contrary to \eqref{eq:nogood}.
+
+\emph{Step 3: a set closed under $A$ and $B$.} By Steps~1 and~2 every symmetric triple in $\cS'$ with first entry $\equiv 2\pmod 3$ is of type $\mathrm{III}^+$. Let
+\begin{align*}
+\mathcal{Q}={}&\{t\in\cS':\ \text{the first entry of $t$ is $\equiv 1\!\!\pmod 3$}\}\\
+&\cup\ \{s^-:\ s\in\cS' \text{ is symmetric and its first entry is $\equiv 2\!\!\pmod 3$}\}.
+\end{align*}
+We claim that $A\mathcal{Q}\subseteq\mathcal{Q}$ and $B\mathcal{Q}\subseteq\mathcal{Q}$. As $\sigma\mathcal{Q}=\mathcal{Q}$ and $B=\sigma A\sigma$, it suffices to treat $A$.
+Let first $x=s^-$ with $s\in\cS'$ symmetric and of type $\mathrm{III}^+$. Then $Ax=\alpha(s)$ by \eqref{eq:minus}; this triple lies in $\cS'$, and its first entry is $\equiv 1\pmod 3$ by Step~1.
+Let now $x=t=(v,a,b)\in\cS'$ with $v\equiv 1\pmod 3$. If the pair $(a,v)$ is in case~I, then $At=\alpha(t)\in\cS'$ and its first entry is $\equiv 1\pmod 3$.
+Otherwise the first entry of $s:=\alpha(t)\in\cS'$ is $\equiv 2\pmod 3$, so $s$ is low, hence symmetric by \eqref{eq:nogood}, hence of type $\mathrm{III}^+$.
+By Lemma~\ref{lem:partner}(c) we have $\alpha(s)=t$, so $t=As^-$ by \eqref{eq:minus}, and $At=s^-\in\mathcal{Q}$ because $A^2=\mathrm{id}$.
+
+\emph{Step 4: conclusion.} The elements of $\mathcal{Q}$ are vectors $x\in\Z^3$ with $x_1^2+3x_2^2+3x_3^2=N$, so $\mathcal{Q}$ is finite.
+Let $x\in\mathcal{Q}$. By Step~3, $R^jx\in\mathcal{Q}$ for all $j\ge 0$, so there are $0\le i<j$ with $R^ix=R^jx$.
+As in the proof of Theorem~\ref{thm:A} it follows that $R^jx\in\Z^3$ for all $j\in\Z$ and then, by Lemma~\ref{lem:2adic}, that $\pi(x)=0$.
+Thus every element of $\mathcal{Q}$ is diagonal.
+Now let $t=(v,a,b)\in\cS'$. If $v\equiv 1\pmod 3$, then $t\in\mathcal{Q}$, so $t$ is diagonal, which is impossible.
+If $v\equiv 2\pmod 3$, then $t$ is low, hence symmetric by \eqref{eq:nogood}, and $t^-=(-v,a,a)\in\mathcal{Q}$ is diagonal; so $-v=a$, which is impossible because $v$ and $a$ are positive.
+This contradiction proves the theorem.
 \end{proof}
 
 \begin{remark}\label{rem:primitive}
@@ -880,7 +928,9 @@ Hence $m=p_5(x)+z(z+1)+(w-1)(w+1)=\psi_{3,-1}(x)+\psi_{2,2}(z)+\psi_{2,4}(w-1)$.
 \section{Formalization}\label{sec:lean}
 
 The arguments of Sections~\ref{sec:partner}, \ref{sec:descent}, \ref{sec:proofs} and~\ref{sec:distinct} and of Lemma~\ref{lem:seed}
-have been formalized in Lean~4 with Mathlib; the development is a single file \texttt{TriPent.lean} in the accompanying files \cite{code}.
+have been formalized in Lean~4 (version 4.33.1) with Mathlib (commit \texttt{0df444a360ea}; the full revision is recorded in the file \texttt{lakefile.toml}).
+The development is a single file \texttt{TriPent.lean} of about $2600$ lines in the accompanying files \cite{code};
+in the directory \texttt{lean} the commands \texttt{lake exe cache get} and \texttt{lake env lean TriPent.lean} check it, which takes about nine minutes on the machine described in Section~\ref{sec:remarks}.
 Proposition~\ref{prop:classical} is not formalized, since the theory of genera is not available in Mathlib.
 It enters as two explicit hypotheses,
 \begin{align*}
@@ -889,41 +939,68 @@ It enters as two explicit hypotheses,
 \texttt{PrimRep113}:\quad &\forall N\in\Z,\ N>0,\ N\equiv 5 \ (\mathrm{mod}\ 24)\ \Longrightarrow\\
 &\exists\, u,v,w\in\Z:\ 3u^2+v^2+w^2=N,\ \gcd(u,v,w)=1,
 \end{align*}
-which are exactly the two parts of Proposition~\ref{prop:classical}. The formal statements proved are the following.
+which are exactly the two parts of Proposition~\ref{prop:classical}.
+
+In the final statements the variables have the type $\N$ of Lean, so that nonnegativity is part of the statement.
+For example, the formal statements of Theorem~\ref{thm:main} and of the last tuple of Theorem~\ref{thm:distinct} read, in the notation of Lean,
+\begin{align*}
+&\texttt{PrimRep133}\ \to\ \forall\, n:\N,\ \exists\, x\ y\ z:\N,\\
+&\qquad n = x*(x+1)/2+y*(y+1)/2+z*(3*z-1)/2\ \wedge\ (1\le n\to 1\le z),\\
+&\texttt{PrimRep133}\ \to\ \forall\, n:\N,\ \exists\, x\ y\ z:\N,\ n = x*(3*x-1)/2+y*(y+2)+z*(z+1).
+\end{align*}
+Here $/$ is the division of natural numbers with rounding down and $-$ is the subtraction of natural numbers, which gives $0$ when the result would be negative.
+Both agree with the exact operations in these expressions: the products $x(x+1)$ and $z(3z\pm 1)$ are even, and $3z-1$ is negative only for $z=0$, where the factor $z$ makes the product $0$ in both readings.
+The formal statements proved are the following.
 \begin{itemize}
 \item \texttt{exists\_other\_residue} and \texttt{exists\_mixed}: Theorems~\ref{thm:A} and~\ref{thm:B}, without any hypothesis.
 \item \texttt{exists\_residue1\_gt} and \texttt{exists\_high\_low}: Theorems~\ref{thm:C} and~\ref{thm:D}, without any hypothesis.
 \item \texttt{seedS} and \texttt{seedT}: Lemma~\ref{lem:seed}, starting from a primitive solution.
-\item \texttt{two\_triangular\_pentagonal}: \texttt{PrimRep133} implies Theorem~\ref{thm:main}, in the form
-$\forall n\in\N\ \exists x,y,z\in\N:\ n=x(x+1)/2+y(y+1)/2+z(3z-1)/2$ and ($n\ge 1\Rightarrow z\ge 1$), with the division and subtraction of natural numbers.
+\item \texttt{two\_triangular\_pentagonal}: \texttt{PrimRep133} implies Theorem~\ref{thm:main}, in the form displayed above.
 \item \texttt{family\_m1}, \texttt{family\_p1}, \texttt{family\_p5}: \texttt{PrimRep133} implies the universality statements of Theorem~\ref{thm:family};
 the $2468$ small cases are verified by the Lean kernel from an explicit list of representations.
 \item \texttt{tuple\_3\_m1\_2\_2\_2\_0} and its two analogues: Corollary~\ref{cor:square}.
 \item \texttt{triangular\_two\_pentagonal\_mixed} and \texttt{tuple\_3\_5\_3\_1\_1\_1}: \texttt{PrimRep113} implies Theorem~\ref{thm:mixed}.
 \item \texttt{tuple\_3\_7\_1\_1\_1\_1} and \texttt{tuple\_3\_7\_2\_2\_2\_0} (from \texttt{PrimRep133}) and \texttt{tuple\_3\_7\_3\_m1\_1\_1} (from \texttt{PrimRep113}):
-the three tuples of Theorem~\ref{thm:shift}.
+the three tuples of Theorem~\ref{thm:shift}. Parts (i) and (ii) of that theorem are formalized only in this form, to which they are equivalent by the last paragraph of its proof.
 \item \texttt{exists\_good}: Theorem~\ref{thm:E}, without any hypothesis; \texttt{seedSP}: the second assertion of Lemma~\ref{lem:gcd}.
 \item \texttt{pentagonal\_two\_distinct\_triangular} and \texttt{tuple\_3\_m1\_2\_4\_2\_2}: \texttt{PrimRep133} implies Theorem~\ref{thm:distinct}.
 \end{itemize}
+Thus all twenty-four universality statements are derived formally from the two hypotheses.
+Not formalized are Proposition~\ref{prop:classical}, the non-universality assertion of Theorem~\ref{thm:family} (which is \cite[Theorem~1.4(ii)]{S20}), and the remarks and examples.
 No axioms are used beyond the three standard ones of Lean (\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}), and no \texttt{sorry} or \texttt{native\_decide}.
-The periodicity argument is formalized as in the proofs above: the orbit of the map $R$ stays in a finite box, the pigeonhole principle gives a period,
+
+The formal proofs follow the proofs above.
+The periodicity argument is the statement \texttt{orbitS} (and \texttt{orbitT} for $\cT(N)$): a set of triples of odd integers that is contained in a box and closed under $A$ and $B$ consists of diagonal triples.
+In its proof the orbit of the map $R$ stays in the box, the pigeonhole principle gives a period,
 and Lemma~\ref{lem:2adic} is proved by strong induction on a bound for the entries.
-The formal proof of Theorem~\ref{thm:E} follows Steps~1, 4 and~5 above, with the case distinction of Step~5 carried out move by move.
-For Step~3 it uses a variant that avoids Lemma~\ref{lem:val}: if all symmetric primitive triples with first entry $\equiv 2\pmod 3$ were of type $\mathrm{III}^+$,
-the primitive triples with first entry $\equiv 1\pmod 3$ together with the vectors $s^-$ would form a set closed under $A$ and $B$, and the periodicity argument would make all of them diagonal.
+In the proof of Theorem~\ref{thm:E}, the statements \texttt{typeII\_false} and \texttt{typeIIIm\_false} are Step~2, carried out move by move with the cases of Definition~\ref{def:partner} (case~III is split according to the sign of $u-v$);
+the predicate \texttt{PSet} is the set $\mathcal{Q}$ of Step~3 and \texttt{PSet.stepA} is its closure under $A$; and Step~4 is an application of \texttt{orbitS}.
+
+The Lean code was written by the AI system named in the Acknowledgements. What the reader has to check by reading is that the formal statements listed above say what is claimed here;
+the proofs of these statements are checked by the Lean kernel.
+The proof of \cite{CGQFG} has also been formalized in Lean~4. There, too, the local--global input from the theory of genera is cited and enters as an axiom,
+and a second axiom records the finite cover that is verified by exact certificates outside Lean.
 
 \section{Remarks}\label{sec:remarks}
 
 \subsection*{Computations}
 The only computation used in the proofs is the direct search in the proof of Theorem~\ref{thm:family}:
-$2468$ cases with $n\le 779$, which take a fraction of a second. The program and the resulting list of representations are in the accompanying files \cite{code}.
-The formulas and Table~\ref{tab:eq} in Step~5 of the proof of Theorem~\ref{thm:E} were also checked by a program,
-and Theorem~\ref{thm:E} was checked for every primitive triple in $\cS(24n+7)$ with $n<1.5\cdot 10^5$ (about $9.8\cdot 10^7$ triples).
-Independently of the proofs, the statements of Theorems~\ref{thm:A}, \ref{thm:B}, \ref{thm:C} and~\ref{thm:D} were checked for every triple in
+$2468$ cases with $n\le 779$. It is done by a Python program in exact integer arithmetic and takes a fraction of a second.
+The program \texttt{check/finite\_range.py} and the resulting list of representations are in the accompanying files \cite{code},
+and the same list is checked again by the Lean kernel (Section~\ref{sec:lean}).
+
+The following computations are not used in the proofs. They were run as tests, in exact integer arithmetic, on a laptop with an Apple M4 processor; the times are for one core.
+\begin{itemize}
+\item \texttt{check/symmetric.py} (Python, less than a second) checks the formulas for $x_1,Bx_1,\dots$ and Table~\ref{tab:eq} in the proof of Theorem~\ref{thm:E}.
+\item \texttt{check/thmE.c} (C, about half a minute) checks Theorem~\ref{thm:E} for every primitive triple in $\cS(24n+7)$ with $n<1.5\cdot 10^5$ (about $9.8\cdot 10^7$ triples).
+\item \texttt{check/thmAB.c} and \texttt{check/thmCD.c} (C, about five minutes each) check the statements of Theorems~\ref{thm:A} and~\ref{thm:B}, respectively \ref{thm:C} and~\ref{thm:D}, for every triple in
 $\cS(24n+7)$ and $\cT(24n+5)$ with $n<3\cdot 10^5$ (about $2.8\cdot 10^8$ and $3.2\cdot 10^8$ triples);
 the sequence $s_0,s_1,\dots$ of the proofs reached the required triple after at most $19$ steps,
 or, for Theorems~\ref{thm:C} and~\ref{thm:D}, a triple with two entries equal to $1$, from which the required triple is two steps away.
-Fact~2 in the proof of Proposition~\ref{prop:classical} was confirmed by a machine enumeration of reduced forms, and Proposition~\ref{prop:classical} itself was checked for $N<1.4\cdot 10^6$.
+\item \texttt{check/classnum.py} (Python, less than a second) tests Fact~2 in the proof of Proposition~\ref{prop:classical} by Kneser's neighbour method:
+for $p\in\{5,7,11\}$ every $p$-neighbour of each of the two lattices is isometric to it. This confirms that the spinor genus consists of one class; it is a test of Fact~2 and not a second proof of it.
+\item \texttt{check/primseed.py} (Python) checks the statement of Proposition~\ref{prop:classical} for $N<1.4\cdot 10^6$.
+\end{itemize}
 
 \subsection*{Scope of the method}
 Theorems~\ref{thm:A} and~\ref{thm:B} work because only one binary condition is in play:
@@ -940,19 +1017,22 @@ from every primitive starting triple, for all $n<3000$.
 
 \subsection*{Acknowledgements}
 The proofs in this paper were found and written with the assistance of an AI system (Claude, Anthropic),
-which also wrote the verification programs. The author is responsible for the content.
+which also wrote the Lean formalization and the verification programs. The author directed the work and is responsible for the content.
 
 \begin{thebibliography}{99}
 
 \bibitem{BI} H. Brandt and O. Intrau, \emph{Tabellen reduzierter positiver tern\"arer quadratischer Formen},
 Abh. S\"achs. Akad. Wiss. Math.-Nat. Kl. \textbf{45} (1958), no.~4.
 
+\bibitem{BS} N. A. S. Bulkhali and Z.-W. Sun, \emph{Universal sums via products of Ramanujan's theta functions},
+preprint, arXiv:2410.14605v3, 2026.
+
 \bibitem{CGQFG} Y. Cao, D. Guo, R. Qiu, R. Feng and X.-S. Gao, \emph{Every nonnegative integer is a sum of a triangular, a pentagonal, and a heptagonal number},
-preprint, arXiv:2606.26035, 2026.
+preprint, arXiv:2606.26035v1, 2026.
 
 \bibitem{Cassels} J. W. S. Cassels, \emph{Rational Quadratic Forms}, Academic Press, London, 1978.
 
-\bibitem{code} Q. Sun, \emph{Verification programs, Lean formalization and data for this paper}, Zenodo, 2026, \url{https://doi.org/10.5281/zenodo.24570762}.
+\bibitem{code} Q. Sun, \emph{Verification programs, Lean formalization and data for this paper}, Zenodo, 2026, version~2, \url{https://doi.org/10.5281/zenodo.24577772} (all versions: \url{https://doi.org/10.5281/zenodo.24570762}).
 
 \bibitem{JKS} W. C. Jagy, I. Kaplansky and A. Schiemann, \emph{There are 913 regular ternary forms}, Mathematika \textbf{44} (1997), 332--341.
 
@@ -960,13 +1040,21 @@ preprint, arXiv:2606.26035, 2026.
 
 \bibitem{LK} D. Lorch and M. Kirschmer, \emph{Single-class genera of positive integral lattices}, LMS J. Comput. Math. \textbf{16} (2013), 172--186.
 
-\bibitem{OEIS} OEIS Foundation Inc., \emph{The On-Line Encyclopedia of Integer Sequences}, entry A254574, \url{https://oeis.org/A254574}.
+\bibitem{OEIS} Z.-W. Sun, Sequence A254574 in \emph{The On-Line Encyclopedia of Integer Sequences}, OEIS Foundation Inc., February 2015, \url{https://oeis.org/A254574}.
 
 \bibitem{OMeara} O. T. O'Meara, \emph{Introduction to Quadratic Forms}, Springer, Berlin, 1963.
 
-\bibitem{S15} Z.-W. Sun, \emph{On universal sums of polygonal numbers}, Sci. China Math. \textbf{58} (2015), 1367--1396.
+\bibitem{SP} R. Schulze-Pillot, \emph{Lecture notes on quadratic forms and their arithmetic}, preprint, arXiv:2008.12847v2, 2021.
 
-\bibitem{S20} Z.-W. Sun, \emph{Universal sums of three quadratic polynomials}, Sci. China Math. \textbf{63} (2020), 501--520.
+\bibitem{S07} Z.-W. Sun, \emph{Mixed sums of squares and triangular numbers}, Acta Arith. \textbf{127} (2007), 103--113.
+
+\bibitem{S09} Z.-W. Sun, \emph{On universal sums of polygonal numbers}, preprint, arXiv:0905.0635v1, 2009 (first version of \cite{S15}).
+
+\bibitem{S15} Z.-W. Sun, \emph{On universal sums of polygonal numbers}, Sci. China Math. \textbf{58} (2015), 1367--1396; arXiv:0905.0635v22.
+
+\bibitem{S20} Z.-W. Sun, \emph{Universal sums of three quadratic polynomials}, Sci. China Math. \textbf{63} (2020), 501--520; arXiv:1502.03056v8.
+
+\bibitem{Watson} G. L. Watson, \emph{One-class genera of positive ternary quadratic forms}, Mathematika \textbf{19} (1972), 96--104.
 
 \end{thebibliography}
 

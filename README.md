@@ -1,12 +1,16 @@
 # Sums of two triangular numbers and a pentagonal number
 
-Draft paper, verification programs and Lean 4 formalization. Status (2026-11-26): proof written
-(16 pages); formalized in Lean 4 except for the classical input (see below); not yet read by a
-human mathematician. Version 1 (20 tuples) and the new Section 6 were each checked by an
-independent AI referee pass, which found no error in the proofs.
+Paper, verification programs and Lean 4 formalization. Status (2026-12-12): proof written
+(18 pages); formalized in Lean 4 except for the classical input (see below); not yet read line by
+line by a human mathematician. Several AI referee passes (the last on 2026-12-12) found no error
+in the proofs. The paper was revised on 2026-12-12 after these passes: Section 6 now follows the
+route of the Lean proof, and the related work, the scope of the formalization and the
+computations are described more precisely. The Lean file and the check programs are unchanged
+since commit 38f665e.
 
-Archived on Zenodo (2026-11-26, CC BY 4.0): version 1 is https://doi.org/10.5281/zenodo.24570763;
-all versions: https://doi.org/10.5281/zenodo.24570762.
+Archived on Zenodo (CC BY 4.0): version 1 is https://doi.org/10.5281/zenodo.24570763; version 2
+(commit 38f665e, the Lean file and programs cited in the paper) is
+https://doi.org/10.5281/zenodo.24577772; all versions: https://doi.org/10.5281/zenodo.24570762.
 
 ## Claimed results
 
@@ -38,8 +42,9 @@ This is 24 of the 407 tuples of Conjecture 1.5 in Sun's arXiv:1502.03056:
 - `check/thmCD.c`: the same for Theorems 3.8 and 3.9, including the claim that the moves are the
   linear maps `A`, `B` on the signed triples (`./thmCD 300000` passed: 2.8e8 and 3.2e8 triples).
 - `check/all24.py`: brute-force test of the 24 tuples, their membership in Sun's list, and Theorems 1.5, 1.6.
-- `check/symmetric.py`: checks the formulas and Table 1 in Step 5 of the proof of Theorem 6.1
-  (the proof itself is by hand: 21 linear equations in two unknowns).
+- `check/symmetric.py`: checks the formulas and Table 1 in Step 2 of the proof of Theorem 6.1
+  (called Step 5 in the program's comments, after an earlier version of the paper; the proof
+  itself is by hand: 21 linear equations in two unknowns).
 - `check/ninepoints.py`: a bound from an earlier version of that proof; not used in the paper.
 - `check/thmE.c`: exhaustive test of Theorem 6.1 on every primitive triple (`./thmE 150000` passed: 9.8e7 triples).
 - `check/dfamily.py`: both directions of Theorem 1.2 for odd `d < 27`.
@@ -80,3 +85,23 @@ independently).
 target A254629: not proved. For the first of these the alternating walk has primitive orbits
 without a suitable triple, so the method cannot work as it stands; for the next two no such orbit
 was found for `n < 3000`, but we have no proof.
+
+## Literature search (2026-12-12)
+
+The sentence in the introduction that no proof over N of these statements was found rests on
+the following search, done on 2026-12-12.
+
+- Bulkhali and Sun, arXiv:2410.14605v3: all results are over Z; its list of proved tuples is the
+  list over Z, which does not overlap with the 407 tuples over N.
+- Works citing Sun's two papers, from OpenAlex: 8 citing the 2020 paper and 39 citing the 2015
+  paper. Titles of all were read, and abstracts of the doubtful ones. None proves a sum of three
+  terms universal over N except Cao et al. (arXiv:2606.26035), which the paper cites.
+- arXiv (math.NT) searches for pentagonal, polygonal, "universal over" and Sun's conjectures.
+- Sun's own arXiv versions: 1502.03056v8 (last updated 2020) and 0905.0635v22 (last updated 2015).
+- OEIS: A254574 and A254623 are stated as conjectures; no comment claims a proof.
+- The list of 407 tuples in `check/sun_tuples_407.json` was parsed again from arXiv:1502.03056v8
+  and agrees; all 24 tuples are in it, and none is among the 56 tuples proved in that paper or the
+  10 of its Conjecture 1.2.
+
+Not searched: Google Scholar, MathSciNet, zbMATH, CNKI, and Sun's 2021 book of conjectures. The
+published (Springer) version of the 2020 paper was not compared with the arXiv version.
